@@ -107,6 +107,14 @@ header {
 .brand-logo img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); display: block; }
 .brand-text strong { display: block; font-family: 'Reem Kufi', 'Cairo', sans-serif; font-size: 1.3rem; color: var(--accent-hi); line-height: 1.1; }
 .brand-text small { font-size: .7rem; color: var(--muted); letter-spacing: 1.5px; }
+.store-status {
+    display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px;
+    border: 1px solid; border-radius: 999px; font-size: .8rem; font-weight: 700;
+    white-space: nowrap;
+}
+.store-status::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.store-status.open { color: #83e29a; background: rgba(40, 167, 69, .14); border-color: rgba(40, 167, 69, .55); }
+.store-status.closed { color: #ff9299; background: rgba(220, 53, 69, .14); border-color: rgba(220, 53, 69, .55); }
 .back-btn {
     display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px; border: 1px solid var(--line);
     border-radius: 999px; color: var(--cream); text-decoration: none; font-size: .88rem; font-weight: 700;
@@ -438,6 +446,11 @@ a.contact-item:hover { transform: translateX(-5px); border-color: var(--accent);
 .toast.show { transform: translate(-50%, 0); opacity: 1; }
 
 @media (max-width: 760px) {
+    .header-wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px; }
+    .brand { grid-column: 1; grid-row: 1; }
+    #storeStatus { grid-column: 1 / -1; grid-row: 2; justify-self: center; }
+    .back-btn { grid-column: 2; grid-row: 1; }
+    .cart-btn { grid-column: 3; grid-row: 1; }
     .nav-links { display: none; }
     .back-btn { padding: 9px 11px; }
     .back-btn span { display: none; }
@@ -477,6 +490,7 @@ if (new URLSearchParams(location.search).get('category') === 'diet') {
             <span class="brand-logo"><img src="bader1.jpg" alt=""></span>
             <span class="brand-text"><strong>كعكة البدر</strong><small>KAAKET AL BADER</small></span>
         </a>
+        <span class="store-status" id="storeStatus" role="status" aria-live="polite" aria-atomic="true"></span>
         <a class="back-btn" href="choose.html" aria-label="العودة لاختيار نوع الكعك"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i><span>رجوع</span></a>
         <nav class="nav-links" aria-label="التنقل">
             <a href="#menu">المنيو</a>
@@ -951,6 +965,17 @@ $('sendWA').addEventListener('click', () => {
 document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') { closeItem(); closeCart(); }
 });
+
+function updateStoreStatus() {
+    const hour = new Date().getHours();
+    const isOpen = (hour >= 9 && hour < 13) || (hour >= 18 && hour < 24);
+    const status = $('storeStatus');
+    status.textContent = isOpen ? 'مفتوح الآن' : 'مغلق الآن';
+    status.classList.toggle('open', isOpen);
+    status.classList.toggle('closed', !isOpen);
+}
+updateStoreStatus();
+setInterval(updateStoreStatus, 60000);
 
 document.addEventListener('pointerdown', (event) => {
     const host = event.target instanceof Element ? event.target.closest('button, .btn, .add-row') : null;
