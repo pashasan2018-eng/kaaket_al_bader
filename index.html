@@ -231,14 +231,6 @@ body:not(.diet-theme) .menu-divider,
 body.diet-theme #regularCakes,
 body.diet-theme #menuGrid,
 body.diet-theme .menu-divider { display: none; }
-body.offer-selecting #regularCakes,
-body.offer-selecting #dietCakes,
-body.offer-selecting .menu-divider { display: block; }
-body.offer-selecting #menuGrid,
-body.offer-selecting #dietGrid { display: grid; }
-body.offer-selecting #drinks { opacity: .38; filter: grayscale(.85); pointer-events: none; user-select: none; }
-body.offer-selecting #totalBar { display: none; }
-body.offer-selecting #menu { padding-bottom: 140px; }
 
 /* ---------- Product cards ---------- */
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 22px; }
@@ -325,39 +317,6 @@ body.offer-selecting #menu { padding-bottom: 140px; }
     transition: background .3s, color .3s;
 }
 .card:hover .add-row { background: var(--accent); color: var(--ink); }
-.offer-counter {
-    margin-top: 14px; display: flex; align-items: center; justify-content: center; gap: 12px;
-    padding: 6px; border: 1.5px solid var(--accent); border-radius: 12px;
-}
-.offer-counter output { min-width: 24px; text-align: center; font-weight: 700; color: var(--accent-hi); }
-.offer-selecting #menuGrid .card { cursor: pointer; }
-
-/* ---------- Offers ---------- */
-.offers { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; max-width: 680px; margin: 0 auto; }
-.offer {
-    display: grid; grid-template-columns: minmax(110px, .8fr) minmax(0, 1.2fr);
-    grid-template-rows: 1fr auto; align-items: center; gap: 12px 18px;
-    padding: 14px;
-}
-.offer .media { grid-column: 1; grid-row: 1 / span 2; aspect-ratio: 4 / 5; background: #0c0704; }
-.offer .card-body { grid-column: 2; grid-row: 1; padding: 0 6px; }
-.offer .add-row { grid-column: 2; grid-row: 2; margin-top: 0; }
-.offer .media img { object-fit: contain; }
-.offer-flag {
-    position: absolute; top: 14px; left: -34px; transform: rotate(-35deg); width: 140px; text-align: center;
-    background: #d6322d; color: #fff; font-weight: 700; font-size: .78rem; padding: 4px 0; box-shadow: 0 3px 10px rgba(0, 0, 0, .4);
-    z-index: 2;
-}
-.offer .media { position: relative; }
-.offer-title { font-size: 1.2rem; font-weight: 700; color: var(--accent-hi); margin-top: 14px; }
-.offer-desc { color: var(--cream); opacity: .85; font-size: .95rem; margin-top: 2px; }
-.offer-price { font-family: 'Reem Kufi', 'Cairo', sans-serif; font-size: 1.5rem; font-weight: 700; color: var(--accent); margin-top: 8px; }
-.offer-perks { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-.offer-perks span {
-    padding: 4px 9px; border: 1px solid var(--line); border-radius: 999px;
-    color: var(--accent-hi); background: color-mix(in srgb, var(--accent) 10%, transparent);
-    font-size: .78rem; font-weight: 700;
-}
 
 /* ---------- Contact ---------- */
 .contact { margin-top: 50px; padding: 40px 18px 130px; border-top: 1px solid var(--line); background: color-mix(in srgb, var(--bg-2) 85%, transparent); }
@@ -387,26 +346,6 @@ a.contact-item:hover { transform: translateX(-5px); border-color: var(--accent);
 .total-bar.show { transform: translate(-50%, 0); opacity: 1; }
 .total-bar small { color: var(--muted); font-size: .8rem; display: block; line-height: 1.2; }
 .total-bar strong { font-size: 1.15rem; color: var(--accent-hi); }
-.offer-selection-bar {
-    display: none; position: fixed; left: 50%; bottom: calc(12px + env(safe-area-inset-bottom, 0px));
-    z-index: 1200; width: min(96%, 760px); transform: translateX(-50%);
-    grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px 20px;
-    padding: 12px 16px; border: 1.5px solid var(--accent); border-radius: 18px;
-    background: color-mix(in srgb, var(--bg-2) 94%, transparent);
-    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-    box-shadow: 0 12px 34px rgba(0, 0, 0, .55);
-}
-body.offer-selecting .offer-selection-bar { display: grid; }
-.offer-selection-count { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.offer-selection-count strong { color: var(--accent-hi); }
-.offer-selection-count span { white-space: nowrap; font-size: .9rem; }
-.offer-selection-progress { height: 7px; overflow: hidden; margin: 8px 0 6px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 18%, transparent); }
-.offer-selection-progress i { display: block; width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--accent), var(--accent-hi)); transition: width .3s var(--ease); }
-.offer-selection-total { display: block; margin-bottom: 4px; color: var(--accent-hi); font-size: .95rem; }
-.offer-selection-info small { color: var(--accent-hi); font-size: .82rem; }
-.offer-selection-actions { display: flex; align-items: center; gap: 8px; }
-.offer-selection-actions .btn { padding: 9px 14px; white-space: nowrap; }
-.offer-selection-actions .btn:disabled { opacity: .45; cursor: not-allowed; }
 
 /* ---------- Modals ---------- */
 .backdrop {
@@ -510,9 +449,6 @@ body.offer-selecting .offer-selection-bar { display: grid; }
     .price-tag { font-size: .78rem; padding: 3px 9px; bottom: 7px; right: 7px; }
     .add-row { font-size: .84rem; padding: 8px; }
     #dietGrid .card-title { font-size: .82rem; min-height: 5.8em; }
-    .offers .card-title { min-height: 0; }
-    .offer-selection-bar { grid-template-columns: 1fr; gap: 8px; padding: 10px 12px; }
-    .offer-selection-actions .btn { flex: 1; justify-content: center; }
 }
 @media (max-width: 380px) { .grid { grid-template-columns: 1fr; } }
 
@@ -544,7 +480,6 @@ if (new URLSearchParams(location.search).get('category') === 'diet') {
         <a class="back-btn" href="choose.html" aria-label="العودة لاختيار نوع الكعك"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i><span>رجوع</span></a>
         <nav class="nav-links" aria-label="التنقل">
             <a href="#menu">المنيو</a>
-            <a href="#offers">الأوفرات</a>
             <a href="#drinks">المشروبات</a>
             <a href="#contact">تواصل معنا</a>
         </nav>
@@ -563,7 +498,6 @@ if (new URLSearchParams(location.search).get('category') === 'diet') {
         <p>كعكات بالسمسم محشية بالجبنة واللحوم والحلويات، من برجا إلى بيتك.</p>
         <div class="hero-cta">
             <a class="btn btn-primary" href="#menu"><i class="fa-solid fa-utensils"></i> شاهد المنيو</a>
-            <a class="btn btn-ghost" href="#offers"><i class="fa-solid fa-tags"></i> أوفرات الأسبوع</a>
         </div>
     </section>
 
@@ -579,36 +513,6 @@ if (new URLSearchParams(location.search).get('category') === 'diet') {
             <div class="rule"></div>
         </div>
         <div class="grid" id="dietGrid"></div>
-    </section>
-
-    <section class="section wrap" id="offers">
-        <div class="section-head">
-            <h2>أوفرات الأسبوع</h2>
-            <div class="rule"></div>
-            <p>اختر كعكاتك من المنيو بنفسك، والتوصيل مجاني.</p>
-        </div>
-        <div class="offers">
-            <article class="card offer" data-offer="1" tabindex="0" role="button" aria-label="أوفر الأسبوع 1">
-                <div class="media"><span class="offer-flag">توصيل مجاني</span><img src="of.jpg" alt="أوفر 5 كعكات"></div>
-                <div class="card-body">
-                    <div class="offer-title">أوفر الأسبوع 1</div>
-                    <div class="offer-desc">اختر 5 كعكات من المنيو مع توصيل مجاني</div>
-                    <div class="offer-price">السعر حسب اختيارك</div>
-                    <div class="offer-perks"><span>توصيل مجاني</span></div>
-                </div>
-                <div class="add-row"><i class="fa-solid fa-hand-pointer"></i> اختر 5 كعكات</div>
-            </article>
-            <article class="card offer" data-offer="2" tabindex="0" role="button" aria-label="أوفر الأسبوع 2">
-                <div class="media"><span class="offer-flag">توصيل مجاني</span><img src="of1.jpg" alt="أوفر 8 كعكات مع بيبسي"></div>
-                <div class="card-body">
-                    <div class="offer-title">أوفر الأسبوع 2</div>
-                    <div class="offer-desc">اختر 8 كعكات من المنيو + Pepsi لتر وربع مع توصيل مجاني</div>
-                    <div class="offer-price">السعر حسب اختيارك</div>
-                    <div class="offer-perks"><span>توصيل مجاني</span><span>Pepsi لتر وربع مجانًا</span></div>
-                </div>
-                <div class="add-row"><i class="fa-solid fa-hand-pointer"></i> اختر 8 كعكات + Pepsi</div>
-            </article>
-        </div>
     </section>
 
     <section class="section wrap" id="drinks">
@@ -641,19 +545,6 @@ if (new URLSearchParams(location.search).get('category') === 'diet') {
 <div class="total-bar" id="totalBar">
     <div><small>المجموع</small><strong id="barTotal">0 L.L.</strong></div>
     <button class="btn btn-primary" id="barCartBtn"><i class="fa-solid fa-bag-shopping"></i> عرض السلة (<span id="barCount">0</span>)</button>
-</div>
-
-<div class="offer-selection-bar" id="offerSelectionBar" hidden>
-    <div class="offer-selection-info">
-        <div class="offer-selection-count"><strong id="offerSelectionName"></strong><span>المختار: <b id="offerSelectionCount">0</b> / <b id="offerSelectionMax">0</b></span></div>
-        <div class="offer-selection-progress" role="progressbar" aria-label="تقدم اختيار كعكات الأوفر" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><i id="offerSelectionProgress"></i></div>
-        <strong class="offer-selection-total" id="offerSelectionTotal">المجموع: 0 L.L.</strong>
-        <small id="offerSelectionPerks"></small>
-    </div>
-    <div class="offer-selection-actions">
-        <button type="button" class="btn btn-ghost" id="offerCancel">إلغاء</button>
-        <button type="button" class="btn btn-primary" id="offerAdd" disabled>إضافة للأوفر</button>
-    </div>
 </div>
 
 <!-- Cart -->
@@ -768,11 +659,6 @@ const drinkItems = [
     { id: '7up',     name: '7up',      price: 70000, img: '7.jpeg',      filling: 'مشروب 7UP بارد.', fit: 'contain' }
 ];
 
-const offerConfigs = {
-    1: { name: 'أوفر الأسبوع 1 (5 كعكات من اختيارك)', max: 5, perks: ['توصيل مجاني'] },
-    2: { name: 'أوفر الأسبوع 2 (8 كعكات + Pepsi لتر وربع)', max: 8, perks: ['توصيل مجاني', 'Pepsi لتر وربع مجانًا'] }
-};
-
 /* ========= Helpers ========= */
 const $ = (id) => document.getElementById(id);
 const fmt = (n) => n.toLocaleString('en-US') + ' L.L.';
@@ -841,57 +727,14 @@ function animateToCart(source) {
 
 /* ========= Menu rendering ========= */
 const category = new URLSearchParams(location.search).get('category');
-let offer = null;
-let picks = {};
-let pickRefs = {};
-
-const totalPicked = () => Object.values(picks).reduce((a, b) => a + b, 0);
-const selectedCakesTotal = () => [...regularCakes, ...dietCakes]
-    .reduce((sum, cake) => sum + cake.price * (picks[cake.id] || 0), 0);
-
-function updateOfferSelection() {
-    if (!offer) return;
-    const total = totalPicked();
-    $('offerSelectionName').textContent = offer.name;
-    $('offerSelectionCount').textContent = total;
-    $('offerSelectionMax').textContent = offer.max;
-    $('offerSelectionTotal').textContent = 'المجموع: ' + fmt(selectedCakesTotal());
-    $('offerSelectionProgress').style.width = Math.min(100, (total / offer.max) * 100) + '%';
-    $('offerSelectionProgress').parentElement.setAttribute('aria-valuemax', offer.max);
-    $('offerSelectionProgress').parentElement.setAttribute('aria-valuenow', total);
-    $('offerSelectionPerks').textContent = 'المزايا: ' + offer.perks.join(' · ');
-    $('offerAdd').disabled = total !== offer.max;
-    Object.entries(pickRefs).forEach(([id, controls]) => {
-        const quantity = picks[id] || 0;
-        controls.qty.textContent = quantity;
-        controls.minus.disabled = quantity === 0;
-        controls.plus.disabled = total >= offer.max;
-    });
-}
-
-function changeOfferCake(item, amount) {
-    if (!offer) return;
-    const total = totalPicked();
-    const currentQuantity = picks[item.id] || 0;
-    if (amount > 0 && total >= offer.max) {
-        toast('وصلت للحد الأقصى للأوفر');
-        return;
-    }
-    if (amount < 0 && currentQuantity === 0) return;
-    const nextQuantity = currentQuantity + amount;
-    if (nextQuantity === 0) delete picks[item.id];
-    else picks[item.id] = nextQuantity;
-    updateOfferSelection();
-}
 
 function buildCard(item, index) {
     const card = document.createElement('article');
     card.className = 'card';
     if (item.special) card.classList.add('special');
     card.tabIndex = 0;
-    card.setAttribute('role', offer ? 'group' : 'button');
+    card.setAttribute('role', 'button');
     card.style.setProperty('--i', index);
-    if (offer) card.setAttribute('aria-label', item.name + '، اضغط على البطاقة لإضافة واحدة');
 
     const media = document.createElement('div');
     media.className = 'media';
@@ -917,44 +760,16 @@ function buildCard(item, index) {
     desc.textContent = item.filling;
     body.append(title, desc);
 
-    if (offer) {
-        const counter = document.createElement('div');
-        counter.className = 'offer-counter';
-        const minus = document.createElement('button');
-        minus.className = 'step-btn';
-        minus.type = 'button';
-        minus.textContent = '−';
-        minus.setAttribute('aria-label', 'إنقاص ' + item.name);
-        const qty = document.createElement('output');
-        qty.setAttribute('aria-label', 'الكمية المختارة');
-        const plus = document.createElement('button');
-        plus.className = 'step-btn';
-        plus.type = 'button';
-        plus.textContent = '+';
-        plus.setAttribute('aria-label', 'زيادة ' + item.name);
-        minus.addEventListener('click', (event) => {
-            event.stopPropagation();
-            changeOfferCake(item, -1);
-        });
-        plus.addEventListener('click', (event) => {
-            event.stopPropagation();
-            changeOfferCake(item, 1);
-        });
-        counter.append(minus, qty, plus);
-        card.append(media, body, counter);
-        pickRefs[item.id] = { qty, minus, plus };
-    } else {
-        const add = document.createElement('div');
-        add.className = 'add-row';
-        add.innerHTML = '<i class="fa-solid fa-plus"></i> إضافة';
-        card.append(media, body, add);
-    }
-    card.addEventListener('click', () => offer ? changeOfferCake(item, 1) : openItem(item));
+    const add = document.createElement('div');
+    add.className = 'add-row';
+    add.innerHTML = '<i class="fa-solid fa-plus"></i> إضافة';
+    card.append(media, body, add);
+    card.addEventListener('click', () => openItem(item));
     card.addEventListener('keydown', (e) => {
         if (e.target !== card) return;
         if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
-            offer ? changeOfferCake(item, 1) : openItem(item);
+            openItem(item);
         }
     });
     return card;
@@ -965,18 +780,13 @@ function renderMenu(animate) {
     const dietGrid = $('dietGrid');
     regularGrid.innerHTML = '';
     dietGrid.innerHTML = '';
-    pickRefs = {};
-    const groups = offer
-        ? [[regularGrid, regularCakes], [dietGrid, dietCakes]]
-        : category === 'diet' ? [[dietGrid, dietCakes]] : [[regularGrid, regularCakes]];
-    groups.forEach(([grid, cakes]) => cakes.forEach((it, i) => grid.appendChild(buildCard(it, i))));
-    if (offer) updateOfferSelection();
+    const grid = category === 'diet' ? dietGrid : regularGrid;
+    const cakes = category === 'diet' ? dietCakes : regularCakes;
+    cakes.forEach((it, i) => grid.appendChild(buildCard(it, i)));
     if (animate) {
-        groups.forEach(([grid]) => {
-            grid.classList.remove('swap');
-            void grid.offsetWidth;
-            grid.classList.add('swap');
-        });
+        grid.classList.remove('swap');
+        void grid.offsetWidth;
+        grid.classList.add('swap');
     }
 }
 
@@ -1022,48 +832,6 @@ $('itemAdd').addEventListener('click', () => {
     closeItem();
 });
 $('itemBackdrop').addEventListener('click', (e) => { if (e.target === e.currentTarget) closeItem(); });
-
-function openOffer(n) {
-    offer = offerConfigs[n];
-    if (!offer) return;
-    picks = {};
-    document.body.classList.add('offer-selecting');
-    $('offerSelectionBar').hidden = false;
-    renderMenu(true);
-    $('menu').scrollIntoView({ behavior: 'smooth', block: 'start' });
-}
-
-function cancelOfferSelection() {
-    if (!offer) return;
-    offer = null;
-    picks = {};
-    pickRefs = {};
-    document.body.classList.remove('offer-selecting');
-    $('offerSelectionBar').hidden = true;
-    renderMenu(true);
-}
-
-document.querySelectorAll('[data-offer]').forEach((el) => {
-    el.addEventListener('click', () => openOffer(el.dataset.offer));
-    el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openOffer(el.dataset.offer); } });
-});
-
-$('offerCancel').addEventListener('click', cancelOfferSelection);
-$('offerAdd').addEventListener('click', () => {
-    if (!offer || totalPicked() !== offer.max) return;
-    const completedOffer = offer;
-    animateToCart($('offerAdd'));
-    const totalPrice = selectedCakesTotal();
-    const lines = [];
-    [...regularCakes, ...dietCakes].forEach((c) => { if (picks[c.id] > 0) lines.push(picks[c.id] + 'x ' + c.name); });
-    const parts = [
-        'الكعكات المختارة: ' + lines.join(' ، '),
-        'المزايا المجانية: ' + completedOffer.perks.join(' ، ')
-    ];
-    addToCart(completedOffer.name, totalPrice, parts.join('\n'), 1);
-    cancelOfferSelection();
-    openCart();
-});
 
 document.querySelectorAll('[data-close="item"]').forEach((b) => b.addEventListener('click', closeItem));
 
@@ -1181,7 +949,7 @@ $('sendWA').addEventListener('click', () => {
 });
 
 document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') { closeItem(); cancelOfferSelection(); closeCart(); }
+    if (e.key === 'Escape') { closeItem(); closeCart(); }
 });
 
 document.addEventListener('pointerdown', (event) => {
