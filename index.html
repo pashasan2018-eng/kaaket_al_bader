@@ -6,6 +6,12 @@
 <title>كعكة البدر | Kaaket Al Bader</title>
 <meta name="description" content="كعكة البدر - كعكات محشية بالجبنة واللحوم والحلويات. اطلب عبر واتساب.">
 <meta name="theme-color" content="#120b06">
+<script>
+(() => {
+    const category = new URLSearchParams(location.search).get('category');
+    if (category !== 'regular' && category !== 'diet') location.replace('choose.html');
+})();
+</script>
 <link rel="icon" href="bader1.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -61,13 +67,15 @@ button { font-family: inherit; cursor: pointer; }
 #splash {
     position: fixed; inset: 0; z-index: 5000; display: grid; place-items: center;
     background: #120b06; pointer-events: none;
-    animation: splashOut 1.1s cubic-bezier(.7, 0, .2, 1) 1s forwards;
+    animation: splashOut .45s cubic-bezier(.7, 0, .2, 1) .08s forwards;
 }
 .splash-logo {
     width: 150px; height: 150px; border-radius: 50%; overflow: hidden;
     background: #fff; border: 3px solid #e0a53c;
-    animation: splashLogo 1.4s var(--ease) both;
+    animation: splashLogo .45s var(--ease) both;
 }
+body.diet-theme #splash { background: #09130c; }
+body.diet-theme .splash-logo { border-color: #5fcf78; }
 .splash-logo img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); display: block; }
 @keyframes splashLogo {
     0% { transform: scale(.3) rotate(-90deg); opacity: 0; }
@@ -99,6 +107,12 @@ header {
 .brand-logo img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); display: block; }
 .brand-text strong { display: block; font-family: 'Reem Kufi', 'Cairo', sans-serif; font-size: 1.3rem; color: var(--accent-hi); line-height: 1.1; }
 .brand-text small { font-size: .7rem; color: var(--muted); letter-spacing: 1.5px; }
+.back-btn {
+    display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px; border: 1px solid var(--line);
+    border-radius: 999px; color: var(--cream); text-decoration: none; font-size: .88rem; font-weight: 700;
+    transition: color .25s, border-color .25s, background .25s;
+}
+.back-btn:hover { color: var(--accent-hi); border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
 
 .nav-links { display: flex; gap: 4px; }
 .nav-links a {
@@ -208,48 +222,20 @@ header {
 .section-head .rule { width: 72px; height: 3px; border-radius: 3px; margin: 10px auto 0; background: linear-gradient(90deg, transparent, var(--accent), transparent); }
 .section-head p { color: var(--muted); margin-top: 8px; font-size: .95rem; }
 
-/* Category switch */
-.switch-bar { position: sticky; top: 68px; z-index: 900; padding: 10px 0; }
-.switch {
-    position: relative; display: grid; grid-template-columns: 1fr 1fr; max-width: 520px; margin: 0 auto; padding: 5px;
-    background: color-mix(in srgb, var(--bg-2) 92%, transparent); border: 1px solid var(--line); border-radius: 999px;
-    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-}
-.switch button {
-    position: relative; z-index: 1; border: 1.5px solid transparent; background: transparent; color: var(--cream);
-    padding: 11px 10px; border-radius: 999px; font-weight: 700; font-size: .94rem;
-    transition: color .35s, border-color .35s;
-}
-.switch #dietBtn { border-color: #5fcf78; }
-.switch #regularBtn { border-color: #e0a53c; }
-.switch button.active { color: var(--cream); }
-.switch-pill {
-    position: absolute; top: 5px; bottom: 5px; width: calc(50% - 5px); border-radius: 999px;
-    background: color-mix(in srgb, var(--bg) 88%, transparent);
-    border: 1px solid var(--line); right: 5px;
-    transition: transform .45s var(--ease), background .6s, border-color .6s, box-shadow .6s;
-}
-.switch[data-active="diet"] .switch-pill {
-    transform: translateX(calc(-100%));
-    border-color: #5fcf78;
-    box-shadow: 0 0 12px rgba(95, 207, 120, .55), inset 0 0 10px rgba(95, 207, 120, .14);
-}
-.switch[data-active="diet"] #dietBtn.active {
-    color: #a4efb2;
-    text-shadow: 0 0 8px rgba(164, 239, 178, .85), 0 0 16px rgba(95, 207, 120, .55);
-}
-.switch[data-active="regular"] .switch-pill {
-    border-color: #e0a53c;
-    box-shadow: 0 0 12px rgba(224, 165, 60, .55), inset 0 0 10px rgba(224, 165, 60, .14);
-}
-.switch[data-active="regular"] #regularBtn.active {
-    color: #f6cd7a;
-    text-shadow: 0 0 8px rgba(246, 205, 122, .85), 0 0 16px rgba(224, 165, 60, .55);
-}
-body.diet-theme #offers,
-body.diet-theme .nav-links a[href="#offers"],
-body.diet-theme .nav-links a[href="#drinks"],
-body.diet-theme .hero-cta a[href="#offers"] { display: none; }
+.menu-category-head { margin-top: 22px; }
+.menu-category-head#dietCakes h2 { color: #a4efb2; }
+.menu-divider { max-width: 860px; margin: 38px auto 28px; border-top: 1px dashed var(--line); }
+body:not(.diet-theme) #dietCakes,
+body:not(.diet-theme) #dietGrid,
+body:not(.diet-theme) .menu-divider,
+body.diet-theme #regularCakes,
+body.diet-theme #menuGrid,
+body.diet-theme .menu-divider { display: none; }
+body.offer-selecting #regularCakes,
+body.offer-selecting #dietCakes,
+body.offer-selecting .menu-divider { display: block; }
+body.offer-selecting #menuGrid,
+body.offer-selecting #dietGrid { display: grid; }
 body.offer-selecting #drinks { opacity: .38; filter: grayscale(.85); pointer-events: none; user-select: none; }
 body.offer-selecting #totalBar { display: none; }
 body.offer-selecting #menu { padding-bottom: 140px; }
@@ -262,9 +248,11 @@ body.offer-selecting #menu { padding-bottom: 140px; }
     border-radius: var(--radius);
     background: color-mix(in srgb, #e0a53c 4%, transparent);
 }
-body.diet-theme #menuGrid {
-    border-color: #5fcf78;
+#dietGrid {
+    padding: 12px;
     background: color-mix(in srgb, #5fcf78 4%, transparent);
+    border: 1.5px solid #5fcf78;
+    border-radius: var(--radius);
 }
 .grid.swap .card { animation: cardIn .55s var(--ease) both; animation-delay: calc(var(--i, 0) * 45ms); }
 @keyframes cardIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
@@ -300,19 +288,19 @@ body.diet-theme #menuGrid {
     padding: 4px 10px; border-radius: 999px;
     background: #120b06; color: #ffe7a3; font-size: .78rem; font-weight: 700;
 }
-body:not(.diet-theme) #menuGrid .card {
+#menuGrid .card {
     border: 1.5px solid #e0a53c;
     box-shadow: 0 6px 20px rgba(224, 165, 60, .12);
 }
-body:not(.diet-theme) #menuGrid .card:hover,
-body:not(.diet-theme) #menuGrid .card:focus-visible { box-shadow: 0 14px 30px rgba(224, 165, 60, .24); }
-body.diet-theme #menuGrid .card-title { min-height: 4.35em; }
-body.diet-theme #menuGrid .card {
-    border: 1.5px solid var(--accent);
+#menuGrid .card:hover,
+#menuGrid .card:focus-visible { box-shadow: 0 14px 30px rgba(224, 165, 60, .24); }
+#dietGrid .card-title { min-height: 4.35em; }
+#dietGrid .card {
+    border: 1.5px solid #5fcf78;
     box-shadow: 0 6px 20px rgba(95, 207, 120, .12);
 }
-body.diet-theme #menuGrid .card:hover,
-body.diet-theme #menuGrid .card:focus-visible { box-shadow: 0 14px 30px rgba(95, 207, 120, .24); }
+#dietGrid .card:hover,
+#dietGrid .card:focus-visible { box-shadow: 0 14px 30px rgba(95, 207, 120, .24); }
 
 .media {
     position: relative; aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden;
@@ -512,6 +500,8 @@ body.offer-selecting .offer-selection-bar { display: grid; }
 
 @media (max-width: 760px) {
     .nav-links { display: none; }
+    .back-btn { padding: 9px 11px; }
+    .back-btn span { display: none; }
     .hero { padding-top: 38px; }
     .grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
     .card { padding: 8px 8px 12px; border-radius: 14px; }
@@ -519,8 +509,7 @@ body.offer-selecting .offer-selection-bar { display: grid; }
     .card-desc { display: none; }
     .price-tag { font-size: .78rem; padding: 3px 9px; bottom: 7px; right: 7px; }
     .add-row { font-size: .84rem; padding: 8px; }
-    .switch button { font-size: .85rem; }
-    body.diet-theme #menuGrid .card-title { font-size: .82rem; min-height: 5.8em; }
+    #dietGrid .card-title { font-size: .82rem; min-height: 5.8em; }
     .offers .card-title { min-height: 0; }
     .offer-selection-bar { grid-template-columns: 1fr; gap: 8px; padding: 10px 12px; }
     .offer-selection-actions .btn { flex: 1; justify-content: center; }
@@ -535,6 +524,12 @@ body.offer-selecting .offer-selection-bar { display: grid; }
 </style>
 </head>
 <body>
+<script>
+if (new URLSearchParams(location.search).get('category') === 'diet') {
+    document.body.classList.add('diet-theme');
+    document.querySelector('meta[name="theme-color"]').content = '#09130c';
+}
+</script>
 
 <div id="splash" aria-hidden="true"><div class="splash-logo"><img src="bader1.jpg" alt=""></div></div>
 <div class="overlay" id="overlay"></div>
@@ -546,6 +541,7 @@ body.offer-selecting .offer-selection-bar { display: grid; }
             <span class="brand-logo"><img src="bader1.jpg" alt=""></span>
             <span class="brand-text"><strong>كعكة البدر</strong><small>KAAKET AL BADER</small></span>
         </a>
+        <a class="back-btn" href="choose.html" aria-label="العودة لاختيار نوع الكعك"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i><span>رجوع</span></a>
         <nav class="nav-links" aria-label="التنقل">
             <a href="#menu">المنيو</a>
             <a href="#offers">الأوفرات</a>
@@ -572,18 +568,17 @@ body.offer-selecting .offer-selection-bar { display: grid; }
     </section>
 
     <section class="section wrap" id="menu">
-        <div class="switch-bar">
-            <div class="switch" id="switch" data-active="regular" role="tablist" aria-label="نوع الكعكات">
-                <span class="switch-pill"></span>
-                <button type="button" id="dietBtn" role="tab" aria-selected="false">كعكات الدايت (قمحة كاملة)</button>
-                <button type="button" id="regularBtn" role="tab" aria-selected="true" class="active">الكعكات العادية</button>
-            </div>
-        </div>
-        <div class="section-head" style="margin-top:22px">
-            <h2 id="menuHeading">الكعكات العادية</h2>
+        <div class="section-head menu-category-head" id="regularCakes">
+            <h2>الكعكات العادية</h2>
             <div class="rule"></div>
         </div>
         <div class="grid" id="menuGrid"></div>
+        <div class="menu-divider" aria-hidden="true"></div>
+        <div class="section-head menu-category-head" id="dietCakes">
+            <h2>كعكات الدايت (قمحة كاملة)</h2>
+            <div class="rule"></div>
+        </div>
+        <div class="grid" id="dietGrid"></div>
     </section>
 
     <section class="section wrap" id="offers">
@@ -705,6 +700,26 @@ body.offer-selecting .offer-selection-bar { display: grid; }
 </div>
 
 <script>
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+
+function scrollToTop() {
+    const root = document.documentElement;
+    const previousBehavior = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
+    window.scrollTo(0, 0);
+    document.body.scrollTop = 0;
+    root.scrollTop = 0;
+    requestAnimationFrame(() => {
+        window.scrollTo(0, 0);
+        root.style.scrollBehavior = previousBehavior;
+    });
+}
+
+scrollToTop();
+window.addEventListener('pageshow', (event) => {
+    if (event.persisted) scrollToTop();
+});
+
 /* ========= Data =========
    img: file name inside the same folder as index.html
    zoom/origin: crops out dark bars that exist inside some photos
@@ -825,7 +840,7 @@ function animateToCart(source) {
 })();
 
 /* ========= Menu rendering ========= */
-let category = 'regular';
+const category = new URLSearchParams(location.search).get('category');
 let offer = null;
 let picks = {};
 let pickRefs = {};
@@ -946,15 +961,22 @@ function buildCard(item, index) {
 }
 
 function renderMenu(animate) {
-    const grid = $('menuGrid');
-    grid.innerHTML = '';
+    const regularGrid = $('menuGrid');
+    const dietGrid = $('dietGrid');
+    regularGrid.innerHTML = '';
+    dietGrid.innerHTML = '';
     pickRefs = {};
-    (category === 'diet' ? dietCakes : regularCakes).forEach((it, i) => grid.appendChild(buildCard(it, i)));
+    const groups = offer
+        ? [[regularGrid, regularCakes], [dietGrid, dietCakes]]
+        : category === 'diet' ? [[dietGrid, dietCakes]] : [[regularGrid, regularCakes]];
+    groups.forEach(([grid, cakes]) => cakes.forEach((it, i) => grid.appendChild(buildCard(it, i))));
     if (offer) updateOfferSelection();
     if (animate) {
-        grid.classList.remove('swap');
-        void grid.offsetWidth;
-        grid.classList.add('swap');
+        groups.forEach(([grid]) => {
+            grid.classList.remove('swap');
+            void grid.offsetWidth;
+            grid.classList.add('swap');
+        });
     }
 }
 
@@ -963,23 +985,6 @@ function renderDrinks() {
     grid.innerHTML = '';
     drinkItems.forEach((it, i) => grid.appendChild(buildCard(it, i)));
 }
-
-function setCategory(cat) {
-    if (cat === category) return;
-    category = cat;
-    const diet = cat === 'diet';
-    document.body.classList.toggle('diet-theme', diet);
-    $('switch').dataset.active = cat;
-    $('dietBtn').classList.toggle('active', diet);
-    $('regularBtn').classList.toggle('active', !diet);
-    $('dietBtn').setAttribute('aria-selected', diet);
-    $('regularBtn').setAttribute('aria-selected', !diet);
-    $('menuHeading').textContent = diet ? 'كعكات الدايت (قمحة كاملة)' : 'الكعكات العادية';
-    document.querySelector('meta[name="theme-color"]').content = diet ? '#09130c' : '#120b06';
-    renderMenu(true);
-}
-$('dietBtn').addEventListener('click', () => setCategory('diet'));
-$('regularBtn').addEventListener('click', () => setCategory('regular'));
 
 renderMenu(false);
 renderDrinks();
