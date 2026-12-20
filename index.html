@@ -967,8 +967,10 @@ document.addEventListener('keydown', (e) => {
 });
 
 function updateStoreStatus() {
-    const hour = new Date().getHours();
-    const isOpen = (hour >= 9 && hour < 13) || (hour >= 18 && hour < 24);
+    const now = new Date();
+    const minutes = (now.getHours() * 60) + now.getMinutes();
+    const isOpen = (minutes >= 9 * 60 && minutes < 13 * 60) ||
+                   (minutes >= 17 * 60 + 30 && minutes < 24 * 60);
     const status = $('storeStatus');
     status.textContent = isOpen ? 'مفتوح الآن' : 'مغلق الآن';
     status.classList.toggle('open', isOpen);
